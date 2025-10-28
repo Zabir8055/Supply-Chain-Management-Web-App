@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - SCM CONNECT</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">SCM CONNECT</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link">Welcome, <span id="username">User</span></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="logout-btn">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <div class="d-flex flex-column p-3">
+                    <ul class="nav nav-pills flex-column mb-auto">
+                        <li class="nav-item">
+                            <a href="/user/dashboard.html" class="nav-link active">
+                                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/user/product.html" class="nav-link">
+                                <i class="bi bi-box me-2"></i> Product Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/user/quality.html" class="nav-link">
+                                <i class="bi bi-check-circle me-2"></i> Quality Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/user/inventory.html" class="nav-link">
+                                <i class="bi bi-clipboard-data me-2"></i> Inventory Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/user/dispatch.html" class="nav-link">
+                                <i class="bi bi-truck me-2"></i> Dispatch Management
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-10 main-content">
+                <h2 class="mb-4">Dashboard</h2>
+                
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card dashboard-card bg-primary text-white">
+                            <div class="card-body text-center">
+                                <i class="bi bi-box dashboard-icon"></i>
+                                <h5 class="card-title">Products</h5>
+                                <h2 id="product-count">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card dashboard-card bg-success text-white">
+                            <div class="card-body text-center">
+                                <i class="bi bi-check-circle dashboard-icon"></i>
+                                <h5 class="card-title">Quality Checks</h5>
+                                <h2 id="quality-count">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card dashboard-card bg-info text-white">
+                            <div class="card-body text-center">
+                                <i class="bi bi-clipboard-data dashboard-icon"></i>
+                                <h5 class="card-title">Inventory Items</h5>
+                                <h2 id="inventory-count">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card dashboard-card bg-warning text-dark">
+                            <div class="card-body text-center">
+                                <i class="bi bi-truck dashboard-icon"></i>
+                                <h5 class="card-title">Dispatches</h5>
+                                <h2 id="dispatch-count">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Recent Quality Checks</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Date</th>
+                                                <th>Quantity</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-quality">
+                                            <!-- Data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Recent Dispatches</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Date</th>
+                                                <th>Quantity</th>
+                                                <th>Destination</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-dispatch">
+                                            <!-- Data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/user.js"></script>
+</body>
+</html>
